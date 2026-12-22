@@ -1,0 +1,42 @@
+# Clinical data and derived outputs: never commit
+data/
+outputs/
+*.csv
+*.tsv
+*.xlsx
+*.jsonl
+*.parquet
+predictions_private*
+
+# Audio and video recordings
+*.wav
+*.mp3
+*.mp4
+*.m4a
+*.mov
+
+# Model weights, adapters and checkpoints
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.gguf
+checkpoint-*/
+
+# Credentials
+.env
+.env.*
+*.pem
+*.key
+
+# Python and tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+.claude/
+
+# OS
+.DS_Store

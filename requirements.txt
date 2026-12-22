@@ -1,0 +1,15 @@
+# Ranges chosen for API compatibility, NOT a record of the exact versions used
+# in the study. They have not been tested with a full GPU training run.
+# Arisecare_qwen_lora.py needs the legacy SFTTrainer signature (tokenizer,
+# dataset_text_field, max_seq_length, packing), which TRL changed in 0.12.
+trl>=0.8.6,<0.12
+transformers>=4.40,<4.46
+torch
+peft>=0.11,<0.14
+datasets>=2.18,<4
+bitsandbytes>=0.43.2
+accelerate>=0.33,<1.2
+pandas
+scikit-learn
+matplotlib
+tqdm
