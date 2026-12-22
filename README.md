@@ -1,9 +1,3 @@
-# llm4rehabcues
-
-Fine-tuning code for classifying therapist verbal cues in stroke rehabilitation sessions, accompanying the manuscript:
-
-> **Rehabilitation Quality Assessment Through Automated Classification of Therapist Verbal Cues Using Large Language Models: Algorithm Development and Validation Study** (manuscript under review)
-
 Strategy training encourages therapists to guide patients toward their own solutions rather than tell them what to do. Measuring this normally requires hand-coding session recordings. This code fine-tunes Qwen2.5-7B-Instruct with LoRA to assign each transcribed therapist utterance to one of three classes:
 
 | Label | Definition |
@@ -96,37 +90,10 @@ Each run creates a timestamped folder containing `metrics.json` and `confusion_m
 | Maximum training sequence length | 256 tokens |
 | Decoding | Greedy, up to 10 new tokens |
 
-There is no validation set or checkpoint selection. The model is evaluated once on the test set, after the third epoch. Output that contains no recognized label is counted as `NONE`.
 
-## Reported results
-
-Qwen-2.5-7B LoRA on the held-out test set, trained on balanced data:
-
-| Accuracy | Macro F1 | Macro precision | Macro recall |
-|---:|---:|---:|---:|
-| 85.43% | 0.7989 | 0.7775 | 0.8593 |
-
-Precision, recall, and F1 are computed per class and then averaged with equal weight. `metrics.json` also reports weighted F1, which is higher (0.8638) because the test set is mostly `NONE`; the two should not be compared with each other. Training on the natural distribution gave a macro F1 of 0.8265.
-
-### Reproducibility notes
-
-- The system prompt uses the cue definitions in Table 1 of the revised manuscript, which differ from those in an earlier version of the script. GPU training has not been rerun with this version, so results may differ from those above.
-- The script does not set a random seed explicitly, and variability across training runs was not assessed.
-
-## Limitations
-
-The data come from one clinical site, and the test set has 11 sessions. The same therapists appear in both training and test sets. The balanced model over-predicts directed cues (precision 0.50, recall 0.89), which lowers the estimated share of guided cues. This is research code and has not been validated for clinical use.
-
-## Privacy
-
-Use only data you are authorized to access, in an approved environment. Do not commit transcripts, predictions, or model weights; `.gitignore` blocks common formats but is not a substitute for checking. Weights fine-tuned on clinical text may retain patient speech.
-
-## Funding
-
-Supported by the National Institutes of Health under grant R01LM014588.
 
 ## Reference
 
 If you use this code, please cite:
 
-> Wang H, Mullen KL, Shih M, Bilalpur M, Zeng J, Purohit M, Hogan W, Zhou L, Tafti AP, Skidmore ER, Wang Y. Rehabilitation Quality Assessment Through Automated Classification of Therapist Verbal Cues Using Large Language Models: Algorithm Development and Validation Study. Manuscript under review, 2026.
+> Wang H, Mullen KL, Shih M, Bilalpur M, Zeng J, Purohit M, Hogan W, Zhou L, Tafti AP, Skidmore ER, Wang Y. Rehabilitation Quality Assessment Through Automated Classification of Therapist Verbal Cues Using Large Language Models: Algorithm Development and Validation Study. JMIR AI (under review), 2026.
