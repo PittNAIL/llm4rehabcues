@@ -17,7 +17,6 @@ Strategy training encourages therapists to guide patients toward their own solut
 | File | Purpose |
 |---|---|
 | `Arisecare_qwen_lora.py` | Data checks, LoRA fine-tuning, and test-set evaluation for Qwen2.5-7B-Instruct |
-| `tests/test_metrics.py` | Checks the metric code against the published confusion matrix |
 | `requirements.txt` | Dependency version ranges |
 
 This repository covers the **Qwen-2.5-7B LoRA** experiments: the main run on balanced training data and the sensitivity run on the natural class distribution. It does not include code for the BERT baseline, Llama-3-8B LoRA, zero-shot and few-shot prompting, session-level bootstrap confidence intervals, paired comparisons, or the intraclass correlation analysis.
@@ -108,12 +107,6 @@ Qwen-2.5-7B LoRA on the held-out test set, trained on balanced data:
 | 85.43% | 0.7989 | 0.7775 | 0.8593 |
 
 Precision, recall, and F1 are computed per class and then averaged with equal weight. `metrics.json` also reports weighted F1, which is higher (0.8638) because the test set is mostly `NONE`; the two should not be compared with each other. Training on the natural distribution gave a macro F1 of 0.8265.
-
-To confirm that the metric code reproduces the balanced-training results from the published confusion matrix (no GPU or clinical data needed):
-
-```bash
-python tests/test_metrics.py
-```
 
 ### Reproducibility notes
 
