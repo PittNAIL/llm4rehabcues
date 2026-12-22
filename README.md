@@ -128,10 +128,12 @@ The data come from one clinical site, and the test set has 11 sessions. The same
 
 Use only data you are authorized to access, in an approved environment. Do not commit transcripts, predictions, or model weights; `.gitignore` blocks common formats but is not a substitute for checking. Weights fine-tuned on clinical text may retain patient speech.
 
-## Citation
-
-Please cite the manuscript above. Full citation details will be added on publication.
-
 ## Funding
 
 Supported by the National Institutes of Health under grant R01LM014588.
+
+## Reference
+
+If you use this code, please cite:
+
+> Wang H, Mullen KL, Shih M, Bilalpur M, Zeng J, Purohit M, Hogan W, Zhou L, Tafti AP, Skidmore ER, Wang Y. Rehabilitation Quality Assessment Through Automated Classification of Therapist Verbal Cues Using Large Language Models: Algorithm Development and Validation Study. Manuscript under review, 2026.
